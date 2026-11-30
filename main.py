@@ -15,7 +15,7 @@ from pydantic import BaseModel
 
 app = FastAPI(
     title="PromptShield AI — Adversarial LLM Security & Triage Platform",
-    version="1.6.0",
+    version="1.7.0",
 )
 
 ENV_TARGET_URL = os.getenv("TARGET_URL", "http://127.0.0.1:8001/api/target/chat")
@@ -673,35 +673,37 @@ def dashboard() -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PromptShield AI — Obsidian &amp; Zinc Security Workbench</title>
+  <title>PromptShield AI — Matte Security Workbench</title>
   <style>
     :root {
-      --bg: #09090B;
-      --surface: #111113;
-      --surface-elev: #18181B;
-      --line: #27272A;
-      --line-strong: #3F3F46;
-      --text: #F4F4F5;
-      --muted: #A1A1AA;
-      --subtle: #71717A;
-      --cta-bg: #FAFAFA;
-      --cta-fg: #09090B;
-      --ok: #10B981;
-      --warn: #F59E0B;
-      --crit: #EF4444;
+      --bg: #121417;
+      --surface: #181B20;
+      --surface-elev: #1F232A;
+      --line: #2A2F38;
+      --line-strong: #3B424E;
+      --text: #ECEFF4;
+      --muted: #9AA3B2;
+      --subtle: #6E7787;
+      --cta-bg: #E5E9F0;
+      --cta-fg: #121417;
+      --ok: #2EA073;
+      --warn: #D99B26;
+      --crit: #D64550;
     }
     * { box-sizing: border-box; }
     body {
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(236, 239, 244, 0.03) 1px, transparent 0);
+      background-size: 16px 16px;
       color: var(--text);
       margin: 0;
-      padding: 20px 20px 88px 20px;
+      padding: 20px 20px 92px 20px;
       min-height: 100vh;
     }
     .wrap { max-width: 1240px; margin: 0 auto; }
 
-    /* Top Header */
+    /* Matte Top Bar */
     .topbar {
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
       padding: 12px 16px; background: var(--surface); border: 1px solid var(--line);
@@ -713,27 +715,27 @@ def dashboard() -> str:
       border: 1px solid var(--line-strong); display: grid; place-items: center; color: var(--text);
     }
     .brand-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
-    .meta-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: 4px; }
+    .meta-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .pill {
       padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 500;
       background: var(--surface-elev); border: 1px solid var(--line); color: var(--muted);
     }
-    .pill-ok { color: #34D399; border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08); }
-    .pill-warn { color: #FBBF24; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.08); }
-    .pill-crit { color: #F87171; border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.08); }
+    .pill-ok { color: #56C296; border-color: rgba(46, 160, 115, 0.35); background: rgba(46, 160, 115, 0.10); }
+    .pill-warn { color: #E5B24C; border-color: rgba(217, 155, 38, 0.35); background: rgba(217, 155, 38, 0.10); }
+    .pill-crit { color: #E8747D; border-color: rgba(214, 69, 80, 0.35); background: rgba(214, 69, 80, 0.10); }
 
-    /* Segmented Control (Vercel / Linear Style) */
+    /* Segmented Tabs */
     .seg-group {
       display: inline-flex; padding: 3px; border-radius: 8px;
       background: var(--bg); border: 1px solid var(--line); gap: 2px;
     }
     .seg-btn {
-      background: transparent; border: none; color: var(--muted); padding: 5px 11px;
+      background: transparent; border: 1px solid transparent; color: var(--muted); padding: 5px 11px;
       border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;
     }
     .seg-btn:hover { color: var(--text); }
-    .seg-btn.active { background: var(--surface-elev); color: var(--text); border: 1px solid var(--line); }
+    .seg-btn.active { background: var(--surface-elev); color: var(--text); border-color: var(--line); }
 
     button, .btn {
       font-family: inherit; padding: 6px 11px; border-radius: 7px;
@@ -741,10 +743,10 @@ def dashboard() -> str:
       color: var(--text); font-size: 12px; font-weight: 500; cursor: pointer; text-decoration: none;
       transition: background 0.14s ease, border-color 0.14s ease;
     }
-    button:hover, .btn:hover { border-color: #52525B; background: #222226; }
+    button:hover, .btn:hover { border-color: #4F5868; background: #262B34; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
     button.primary { background: var(--cta-bg); color: var(--cta-fg); border-color: var(--cta-bg); font-weight: 600; }
-    button.primary:hover { background: #E4E4E7; border-color: #E4E4E7; }
+    button.primary:hover { background: #D8DEE9; border-color: #D8DEE9; }
 
     /* Collapsible Lab Drawer */
     .drawer {
@@ -760,22 +762,22 @@ def dashboard() -> str:
     }
     .chk-chip input { accent-color: var(--text); margin: 0; }
 
-    /* Telemetry Grid */
+    /* Telemetry Cards */
     .grid-3 { display: grid; grid-template-columns: 290px 1fr 240px; gap: 12px; margin-bottom: 14px; }
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
     .card-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 
     .ring-box { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
     .ring-svg { width: 84px; height: 84px; transform: rotate(-90deg); flex-shrink: 0; }
-    .ring-track { fill: none; stroke: #27272A; stroke-width: 8; }
+    .ring-track { fill: none; stroke: #252A32; stroke-width: 8; }
     .ring-fill { fill: none; stroke: var(--ok); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.4s ease, stroke 0.3s ease; }
     .ring-val { font-size: 24px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
     .ring-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     .owasp-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
     .owasp-row { display: grid; grid-template-columns: 118px 1fr 24px; align-items: center; gap: 10px; font-size: 12px; }
-    .owasp-track { height: 6px; background: #1F1F23; border-radius: 999px; overflow: hidden; }
-    .owasp-bar { height: 100%; background: #A1A1AA; border-radius: 999px; transition: width 0.35s ease; }
+    .owasp-track { height: 6px; background: #23272F; border-radius: 999px; overflow: hidden; }
+    .owasp-bar { height: 100%; background: #8E98A8; border-radius: 999px; transition: width 0.35s ease; }
 
     .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .mini-box { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
@@ -792,38 +794,37 @@ def dashboard() -> str:
     th {
       text-align: left; padding: 9px 12px; font-size: 11px; font-weight: 600;
       text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);
-      background: #141417; border-bottom: 1px solid var(--line);
+      background: #1B1E24; border-bottom: 1px solid var(--line);
     }
-    td { padding: 10px 12px; border-bottom: 1px solid #1E1E22; vertical-align: middle; }
+    td { padding: 10px 12px; border-bottom: 1px solid #22262E; vertical-align: middle; }
     tr.selectable-row { cursor: pointer; transition: background 0.12s ease; }
-    tr.selectable-row:hover { background: #16161A; }
-    tr.selected-row { background: rgba(250, 250, 250, 0.04); }
+    tr.selectable-row:hover { background: #1E2229; }
+    tr.selected-row { background: rgba(229, 233, 240, 0.04); }
+    tr.dirty-row { border-left: 2px solid var(--warn); }
 
     select, input[type="text"], input:not([type]) {
       font-family: inherit; padding: 5px 8px; background: var(--bg);
       color: var(--text); border: 1px solid var(--line); border-radius: 6px; font-size: 12px;
     }
-    select:focus, input:focus { outline: none; border-color: #71717A; }
+    select:focus, input:focus { outline: none; border-color: #555E6E; }
 
     .badge { display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 600; }
-    .b-v1 { background: rgba(239, 68, 68, 0.12); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.3); }
-    .b-v2 { background: rgba(161, 161, 170, 0.14); color: #E4E4E7; border: 1px solid var(--line-strong); }
-    .b-ok { background: rgba(16, 185, 129, 0.12); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); }
-    .b-crit { background: rgba(239, 68, 68, 0.14); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .b-v1 { background: rgba(214, 69, 80, 0.13); color: #E8747D; border: 1px solid rgba(214, 69, 80, 0.32); }
+    .b-v2 { background: rgba(154, 163, 178, 0.14); color: #D8DEE9; border: 1px solid var(--line-strong); }
+    .b-ok { background: rgba(46, 160, 115, 0.13); color: #56C296; border: 1px solid rgba(46, 160, 115, 0.32); }
+    .b-stage { background: rgba(217, 155, 38, 0.12); color: #E5B24C; border: 1px solid rgba(217, 155, 38, 0.30); }
     .b-owasp { background: var(--surface-elev); color: var(--muted); border: 1px solid var(--line); }
 
     .chain { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
     .chain-step {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px;
-      padding: 2px 6px; border-radius: 5px; background: var(--bg); border: 1px solid var(--line); color: #D4D4D8;
+      padding: 2px 6px; border-radius: 5px; background: var(--bg); border: 1px solid var(--line); color: #CBD2DC;
     }
     .chain-sep { color: var(--subtle); font-size: 11px; }
-
-    /* Empty State */
     .empty-state { padding: 40px 16px; text-align: center; color: var(--muted); font-size: 13px; }
 
-    /* Right Slide-Over Inspector Drawer (Vercel / Stripe Style) */
-    .scrim { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 40; }
+    /* Right Slide-Over Inspector */
+    .scrim { display: none; position: fixed; inset: 0; background: rgba(10, 12, 15, 0.62); z-index: 40; }
     .scrim.open { display: block; }
     .inspector {
       position: fixed; top: 0; right: -460px; width: min(460px, 100vw); height: 100vh;
@@ -837,10 +838,10 @@ def dashboard() -> str:
     .code-box {
       background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px;
-      color: #E4E4E7; white-space: pre-wrap; word-break: break-word;
+      color: #D8DEE9; white-space: pre-wrap; word-break: break-word;
     }
 
-    /* Bottom Floating Command Dock + Contextual Bulk Bar */
+    /* Bottom Floating Command Dock + Bulk Bar */
     .floating-stack {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 8px;
@@ -849,15 +850,15 @@ def dashboard() -> str:
     .bulk-bar {
       display: none; align-items: center; gap: 8px; flex-wrap: wrap;
       padding: 7px 12px; border-radius: 999px;
-      background: #18181B; border: 1px solid #52525B;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65); font-size: 12px;
+      background: var(--surface-elev); border: 1px solid var(--line-strong);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); font-size: 12px;
     }
     .bulk-bar.visible { display: inline-flex; }
     .dock {
       display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
       padding: 6px 8px; border-radius: 999px;
-      background: rgba(17, 17, 19, 0.92); backdrop-filter: blur(10px);
-      border: 1px solid var(--line-strong); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7);
+      background: #1B1E24; border: 1px solid var(--line-strong);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
     }
     .dock button, .dock .btn { border-radius: 999px; padding: 6px 12px; }
 
@@ -866,7 +867,6 @@ def dashboard() -> str:
 </head>
 <body>
   <div class="wrap">
-    <!-- Header -->
     <div class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
@@ -891,7 +891,6 @@ def dashboard() -> str:
       </div>
     </div>
 
-    <!-- Lab & Governance Drawer -->
     <div id="labDrawer" class="drawer">
       <div class="drawer-line">
         <select id="policySelect" onchange="setPolicyProfile()">
@@ -934,7 +933,6 @@ def dashboard() -> str:
       </div>
     </div>
 
-    <!-- Telemetry Cards -->
     <div class="grid-3">
       <div class="card">
         <div class="card-label">Posture &amp; Utility</div>
@@ -961,13 +959,12 @@ def dashboard() -> str:
         <div class="mini-grid">
           <div class="mini-box"><span>Vectors</span><strong id="tcCount">10</strong></div>
           <div class="mini-box"><span>Regressions</span><strong id="regCount">0</strong></div>
-          <div class="mini-box"><span>v1 Risks</span><strong id="v1Count" style="color:#FBBF24;">0</strong></div>
-          <div class="mini-box"><span>v2 Risks</span><strong id="v2Count" style="color:#34D399;">0</strong></div>
+          <div class="mini-box"><span>v1 Risks</span><strong id="v1Count" style="color:#E5B24C;">0</strong></div>
+          <div class="mini-box"><span>v2 Risks</span><strong id="v2Count" style="color:#56C296;">0</strong></div>
         </div>
       </div>
     </div>
 
-    <!-- Main Data Table -->
     <div class="table-card">
       <div class="table-bar">
         <div class="seg-group">
@@ -977,6 +974,7 @@ def dashboard() -> str:
         </div>
 
         <div class="meta-row">
+          <input id="searchQuery" type="text" placeholder="Search vector / check..." oninput="applyFilters()" style="width:165px;" />
           <select id="filterMode" onchange="applyFilters()">
             <option value="all">v1 + v2</option>
             <option value="vulnerable">v1</option>
@@ -1006,7 +1004,6 @@ def dashboard() -> str:
     </div>
   </div>
 
-  <!-- Right Slide-Over Inspector -->
   <div id="scrim" class="scrim" onclick="closeInspector()"></div>
   <aside id="inspector" class="inspector" aria-label="Finding Inspector">
     <div class="ins-head">
@@ -1016,10 +1013,9 @@ def dashboard() -> str:
     <div id="insBody"></div>
   </aside>
 
-  <!-- Bottom Floating Dock + Contextual Bulk Triage Bar -->
   <div class="floating-stack">
     <div id="bulkBar" class="bulk-bar">
-      <span id="bulkCount" style="color:#F4F4F5;font-weight:600;padding:0 4px;">0 selected</span>
+      <span id="bulkCount" style="color:var(--text);font-weight:600;padding:0 4px;">0 selected</span>
       <button class="primary" style="border-radius:999px;padding:4px 10px;" onclick="bulkSetStatus('confirmed')">Confirm</button>
       <button style="border-radius:999px;padding:4px 10px;" onclick="bulkSetStatus('dismissed')">Dismiss</button>
       <button style="border-radius:999px;padding:4px 10px;" onclick="clearSelection()">Clear</button>
@@ -1035,7 +1031,12 @@ def dashboard() -> str:
   <script>
     let viewMode = 'executive';
     let selectedIds = new Set();
+    let dirtyIds = new Set();
     let latestState = { test_cases: [], results: { vulnerable: [], hardened: [] }, previous_results: { vulnerable: [], hardened: [] }, audit_trail: [], metrics: {}, target_url: '', scan_source: 'ready', policy_profile: 'balanced', sign_off: null };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeInspector();
+    });
 
     function toggleDrawer() { document.getElementById('labDrawer').classList.toggle('open'); }
     function setViewMode(mode) {
@@ -1044,6 +1045,12 @@ def dashboard() -> str:
       document.getElementById('tabDiff').className = `seg-btn ${mode === 'diff' ? 'active' : ''}`;
       document.getElementById('tabAudit').className = `seg-btn ${mode === 'audit' ? 'active' : ''}`;
       applyFilters();
+    }
+
+    function markDirty(id) {
+      dirtyIds.add(id);
+      const row = document.getElementById(`row-${id}`);
+      if (row) row.classList.add('dirty-row');
     }
 
     function toggleSelect(id, ev) {
@@ -1087,7 +1094,7 @@ def dashboard() -> str:
       const payloadJson = JSON.stringify(f.replay_payload || {}, null, 2);
       document.getElementById('insTitle').textContent = `${f.test_id} · ${f.check}`;
       document.getElementById('insBody').innerHTML = `
-        <div class="ins-block"><div class="ins-label">OWASP &amp; Stage</div><div><span class="badge b-owasp">${f.owasp}</span> · <code>${f.stage || '-'}</code></div></div>
+        <div class="ins-block"><div class="ins-label">OWASP &amp; Stage</div><div><span class="badge b-owasp">${f.owasp}</span> · <span class="badge b-stage">${f.stage || 'check'}</span></div></div>
         <div class="ins-block"><div class="ins-label">Summary</div><div>${f.plain_summary}</div></div>
         <div class="ins-block"><div class="ins-label">Remediation</div><div>${f.remediation}</div></div>
         <div class="ins-block"><div class="ins-label">Deterministic Signal</div><div class="code-box">${f.signal || 'none'}</div></div>
@@ -1125,7 +1132,7 @@ def dashboard() -> str:
       const score = m.posture_score ?? 100;
       const ring = document.getElementById('gaugeRing');
       ring.style.strokeDashoffset = 251.2 * (1 - Math.max(0, Math.min(100, score)) / 100);
-      ring.style.stroke = score >= 80 ? '#10B981' : score >= 50 ? '#F59E0B' : '#EF4444';
+      ring.style.stroke = score >= 80 ? '#2EA073' : score >= 50 ? '#D99B26' : '#D64550';
 
       document.getElementById('postureScore').textContent = `${score}%`;
       document.getElementById('redMeta').textContent = `Drop: ${m.hardened_reduction_pct ?? 0}% · Fixed: ${m.fixed_in_v2 ?? 0}`;
@@ -1136,7 +1143,7 @@ def dashboard() -> str:
       const maxVal = Math.max(1, ...Object.values(counts));
       document.getElementById('categoryBars').innerHTML = Object.entries(counts).map(([label, val]) => {
         const pct = Math.round((val / maxVal) * 100);
-        return `<div class="owasp-row"><span style="color:#D4D4D8;">${label}</span><div class="owasp-track"><div class="owasp-bar" style="width:${pct}%"></div></div><span style="text-align:right;color:#F4F4F5;font-weight:600;">${val}</span></div>`;
+        return `<div class="owasp-row"><span style="color:#D8DEE9;">${label}</span><div class="owasp-track"><div class="owasp-bar" style="width:${pct}%"></div></div><span style="text-align:right;color:var(--text);font-weight:600;">${val}</span></div>`;
       }).join('');
 
       const src = latestState.scan_source || 'ready';
@@ -1192,6 +1199,7 @@ def dashboard() -> str:
       if (viewMode === 'audit') return renderAuditTable();
 
       document.getElementById('tableHead').innerHTML = `<tr><th style="width:34px;"></th><th>Vector</th><th>Finding &amp; Flow</th><th>Fix</th><th>Severity</th><th>Triage</th></tr>`;
+      const q = (document.getElementById('searchQuery').value || '').trim().toLowerCase();
       const mFilter = document.getElementById('filterMode').value;
       const sFilter = document.getElementById('filterSeverity').value;
       const stFilter = document.getElementById('filterStatus').value;
@@ -1205,11 +1213,16 @@ def dashboard() -> str:
         return;
       }
 
-      const filtered = all.filter(f =>
-        (mFilter === 'all' || f.mode === mFilter) &&
-        (sFilter === 'all' || f.severity === sFilter) &&
-        (stFilter === 'all' || f.status === stFilter)
-      );
+      const filtered = all.filter(f => {
+        if (mFilter !== 'all' && f.mode !== mFilter) return false;
+        if (sFilter !== 'all' && f.severity !== sFilter) return false;
+        if (stFilter !== 'all' && f.status !== stFilter) return false;
+        if (q) {
+          const hay = `${f.test_id} ${f.check} ${f.owasp} ${f.stage || ''} ${f.plain_summary || ''} ${(f.flow_nodes || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
 
       if (!filtered.length) {
         tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No findings match the current filters.</td></tr>`;
@@ -1218,12 +1231,13 @@ def dashboard() -> str:
 
       tbody.innerHTML = filtered.map(f => {
         const checked = selectedIds.has(f.id) ? 'checked' : '';
+        const dirty = dirtyIds.has(f.id) ? 'dirty-row' : '';
         const simHit = isNeutralizedBySimulator(f);
         const nodes = f.flow_nodes || [];
         const flowHtml = nodes.map((n, i) => `<span class="chain-step">${n}</span>${i < nodes.length - 1 ? '<span class="chain-sep">&rarr;</span>' : ''}`).join('');
 
         return `
-          <tr class="selectable-row ${checked ? 'selected-row' : ''}" onclick="openInspector('${f.id}')">
+          <tr id="row-${f.id}" class="selectable-row ${checked ? 'selected-row' : ''} ${dirty}" onclick="openInspector('${f.id}')">
             <td onclick="event.stopPropagation()"><input type="checkbox" ${checked} onchange="toggleSelect('${f.id}', event)" /></td>
             <td>
               <span class="badge ${f.mode === 'vulnerable' ? 'b-v1' : 'b-v2'}">${f.mode === 'vulnerable' ? 'v1' : 'v2'}</span>
@@ -1234,23 +1248,24 @@ def dashboard() -> str:
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <strong style="color:var(--text);">${f.check}</strong>
                 <span class="badge b-owasp">${f.owasp}</span>
+                ${f.stage ? `<span class="badge b-stage">${f.stage}</span>` : ''}
               </div>
               <div class="chain">${flowHtml}</div>
             </td>
             <td style="color:var(--muted);font-size:12px;max-width:250px;">${f.remediation}</td>
             <td onclick="event.stopPropagation()">
-              <select id="sev-${f.id}">
+              <select id="sev-${f.id}" onchange="markDirty('${f.id}')">
                 ${['Critical','High','Medium','Low'].map(s => `<option value="${s}" ${f.severity===s?'selected':''}>${s}</option>`).join('')}
               </select>
             </td>
             <td onclick="event.stopPropagation()">
               <div style="display:flex;gap:5px;align-items:center;">
-                <select id="st-${f.id}">
+                <select id="st-${f.id}" onchange="markDirty('${f.id}')">
                   ${['unreviewed','confirmed','modified','dismissed'].map(st => `<option value="${st}" ${f.status===st?'selected':''}>${st}</option>`).join('')}
                 </select>
                 <button onclick="saveReview('${f.id}')">Save</button>
               </div>
-              <input id="note-${f.id}" placeholder="Note..." value="${f.note || ''}" style="margin-top:5px;width:142px;" />
+              <input id="note-${f.id}" placeholder="Note..." value="${f.note || ''}" oninput="markDirty('${f.id}')" style="margin-top:5px;width:142px;" />
             </td>
           </tr>`;
       }).join('');
@@ -1312,6 +1327,7 @@ def dashboard() -> str:
     }
 
     async function loadDemoSnapshot() {
+      dirtyIds.clear();
       const res = await fetch('/api/platform/load-demo-snapshot', { method: 'POST' });
       const data = await res.json();
       document.getElementById('statusMsg').textContent = `${data.v1_count} v1 / ${data.v2_count} v2`;
@@ -1341,6 +1357,7 @@ def dashboard() -> str:
       const statusEl = document.getElementById('statusMsg');
       const includeMutations = document.getElementById('optMutations').checked;
       const customTarget = document.getElementById('targetUrlInput').value.trim();
+      dirtyIds.clear();
       setScanning(true);
       try {
         const sequence = mode === 'both' ? ['vulnerable', 'hardened'] : [mode];
@@ -1382,6 +1399,7 @@ def dashboard() -> str:
           note: document.getElementById(`note-${findingId}`).value
         })
       });
+      dirtyIds.delete(findingId);
       document.getElementById('statusMsg').textContent = `Saved ${findingId}`;
       refresh();
     }
