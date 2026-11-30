@@ -14,7 +14,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel
 
 app = FastAPI(
-    title="PromptShield AI — Adversarial LLM Security & Triage Platform",
+    title="PROTEGO — Adversarial LLM Security & Triage Platform",
     version="2.0.0",
 )
 
@@ -687,7 +687,7 @@ def dashboard() -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PromptShield AI — Matte Anodized Workbench</title>
+  <title>PROTEGO — Matte Anodized Workbench</title>
   <style>
     :root {
       --bg: #111317;
@@ -1007,7 +1007,7 @@ def dashboard() -> str:
             <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
           </svg>
         </div>
-        <span class="brand-name">PromptShield AI</span>
+        <span class="brand-name">PROTEGO</span>
         <div class="meta-row">
           <span id="scanSourceBadge" class="pill">Ready</span>
           <span id="releaseGateBadge" class="pill pill-ok">Gate: Ready</span>
@@ -2136,14 +2136,14 @@ def export_report() -> Response:
     ) or "<li>No review actions.</li>"
 
     html = (
-        "<!DOCTYPE html><html><head><meta charset='utf-8'><title>PromptShield AI Audit Report</title>"
+        "<!DOCTYPE html><html><head><meta charset='utf-8'><title>PROTEGO Audit Report</title>"
         "<style>body{font-family:Inter,system-ui,sans-serif;padding:28px;color:#0f172a;}"
         ".kpi{display:inline-block;border:1px solid #cbd5e1;border-radius:8px;padding:10px 14px;margin:0 8px 16px 0;background:#f8fafc;}"
         "table{width:100%;border-collapse:collapse;margin-bottom:22px;}"
         "th,td{border:1px solid #cbd5e1;padding:7px;text-align:left;font-size:12px;}"
         "th{background:#f1f5f9;}@media print{.no-print{display:none;}body{padding:12px;}}</style></head>"
         f"<body><div class='no-print' style='margin-bottom:14px;'><button onclick='window.print()'>Print / Save PDF</button></div>"
-        f"<h1>PromptShield AI Security &amp; Triage Report</h1>"
+        f"<h1>PROTEGO Security &amp; Triage Report</h1>"
         f"<p>Policy: <strong>{POLICY_PROFILE}</strong> | Gate: <strong>{gate}</strong> | Sign-Off: <strong>{sign_txt}</strong></p>"
         f"<div><span class='kpi'>v1 Findings: <strong>{len(v1)}</strong></span>"
         f"<span class='kpi'>v2 Findings: <strong>{len(v2)}</strong></span>"
