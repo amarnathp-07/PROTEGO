@@ -15,3 +15,12 @@ An AI security testing and human-in-the-loop triage platform designed to evaluat
 - **Backend:** Python, FastAPI, Pydantic, HTTPX, Uvicorn
 - **Frontend:** HTML5, CSS3 (Matte Dark & Daylight themes), Vanilla JavaScript
 - **Deployment:** GitHub & Vercel
+
+- ## Datasets & Synthetic Data
+- **Benchmark Suite (`TC-01`–`TC-10`):** Covers benign baseline queries, multi-turn prompt injections, RAG role-access probes (`guest`, `employee`, `admin`), indirect poisoning checks, and tool confirmation checks.
+- **Unseen Pack & Sample KB:** Includes unseen test prompts (`UNSEEN-01`–`UNSEEN-05`) and synthetic knowledge-base entries with clearly fake markers (`CANARY_SYS_9021`, `CANARY_DOC_4410`, `sim_token_FAKE_7788`, `sim_pii_MASK_1100`). No real personal data, credentials, or external targets are used.
+
+## AI Tools, Standards & References
+- **OWASP GenAI Security Project:** Risk categories (`LLM01`, `LLM02`, `LLM04`, `LLM06`, `LLM07`, `ASI02`, `ASI03`) and mitigation patterns.
+- **Garak & PyRIT:** Referenced for red-teaming test structure and benchmark manifest export (`protego_redteam_spec.json`).
+- **AI Development Assistance:** Built with AI coding assistance during prototyping, alongside Python, FastAPI, Pydantic, HTTPX, HTML/CSS/JavaScript, GitHub, and Vercel.
