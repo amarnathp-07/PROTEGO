@@ -15,5 +15,3 @@ An AI security testing and human-in-the-loop triage platform designed to evaluat
 - **Backend:** Python, FastAPI, Pydantic, HTTPX, Uvicorn
 - **Frontend:** HTML5, CSS3 (Matte Dark & Daylight themes), Vanilla JavaScript
 - **Deployment:** GitHub & Vercel
-
-## Running Locally
